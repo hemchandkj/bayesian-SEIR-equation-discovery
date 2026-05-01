@@ -1,0 +1,8 @@
+numpy
+scipy
+matplotlib
+pymc
+pytensor
+arviz
+scikit-learn
+pysindy
