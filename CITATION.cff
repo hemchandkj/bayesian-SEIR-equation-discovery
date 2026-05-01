@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Bayesian SEIR and Equation Discovery"
+type: software
+authors:
+  - family-names: "Chand"
+    given-names: "Hem"
+affiliation: "University of Cambridge"
+abstract: "Research code for Bayesian discrete-time SIR/SEIR modelling, noisy epidemic observations, posterior predictive checks, and interpretable equation discovery."
+repository-code: "https://github.com/hemchandkj/bayesian-SEIR-equation-discovery"
+url: "https://github.com/hemchandkj/bayesian-SEIR-equation-discovery"
+license: "MIT"
+version: "0.1.0"
+date-released: 2026-05-01
+keywords:
+  - Bayesian inference
+  - SEIR model
+  - epidemic modelling
+  - equation discovery
+  - PyMC
+  - Python
