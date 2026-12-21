@@ -5,8 +5,8 @@ type: software
 authors:
   - family-names: "Chand"
     given-names: "Hem"
-affiliation: "University of Cambridge"
-abstract: "Research code for Bayesian discrete-time SIR/SEIR modelling, noisy epidemic observations, posterior predictive checks, and interpretable equation discovery."
+    affiliation: "University of Cambridge"
+abstract: "Discrete-time SIR and SEIR simulations with a negative binomial observation model for generating synthetic count data to study Bayesian inference and equation discovery."
 repository-code: "https://github.com/hemchandkj/bayesian-SEIR-equation-discovery"
 url: "https://github.com/hemchandkj/bayesian-SEIR-equation-discovery"
 license: "MIT"
@@ -17,5 +17,5 @@ keywords:
   - SEIR model
   - epidemic modelling
   - equation discovery
-  - PyMC
+  - negative binomial distribution
   - Python
