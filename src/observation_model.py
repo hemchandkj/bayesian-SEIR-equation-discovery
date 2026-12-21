@@ -33,10 +33,10 @@ def mean_to_negative_binomial_params(mu: np.ndarray, phi: float) -> tuple[np.nda
     """
     mu = np.asarray(mu, dtype=float)
 
-    if np.any(mu < 0):
-        raise ValueError("mu must be non-negative")
-    if phi <= 0:
-        raise ValueError("phi must be positive")
+    if not np.isfinite(mu).all() or np.any(mu < 0):
+        raise ValueError("mu must be finite and non-negative")
+    if not np.isfinite(phi) or phi <= 0:
+        raise ValueError("phi must be finite and positive")
 
     n = np.full_like(mu, fill_value=phi, dtype=float)
     p = np.where(mu > 0, phi / (phi + mu), 1.0)
@@ -75,17 +75,9 @@ def generate_observations(
     """
     true_incidence = np.asarray(true_incidence, dtype=float)
 
-    if np.any(true_incidence < 0):
-        raise ValueError("true_incidence must be non-negative")
-    if not (0 < reporting_rate <= 1):
-        raise ValueError("reporting_rate must be in (0, 1]")
-    if dispersion <= 0:
-        raise ValueError("dispersion must be positive")
-
-    rng = np.random.default_rng(seed)
-
-    mean_reported = reporting_rate * true_incidence
+    mean_reported = add_under_reporting(true_incidence, reporting_rate)
     n, p = mean_to_negative_binomial_params(mean_reported, phi=dispersion)
+    rng = np.random.default_rng(seed)
     observed_counts = rng.negative_binomial(n=n, p=p)
 
     return {
@@ -102,8 +94,8 @@ def add_under_reporting(true_incidence: np.ndarray, reporting_rate: float) -> np
     Apply deterministic under-reporting without stochastic noise.
     """
     true_incidence = np.asarray(true_incidence, dtype=float)
-    if np.any(true_incidence < 0):
-        raise ValueError("true_incidence must be non-negative")
+    if not np.isfinite(true_incidence).all() or np.any(true_incidence < 0):
+        raise ValueError("true_incidence must be finite and non-negative")
     if not (0 < reporting_rate <= 1):
         raise ValueError("reporting_rate must be in (0, 1]")
     return reporting_rate * true_incidence
