@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local simulation runs and Matplotlib cache (keep the example SVG tracked)
+/runs/
+/.mplconfig/

@@ -1,6 +1,11 @@
+# Simulation, observation model and tests
 numpy
+
+# Reproduce examples/synthetic_counts.svg
+matplotlib>=3.6
+
+# Additional research tools for planned inference and equation discovery
 scipy
-matplotlib
 pymc
 pytensor
 arviz
